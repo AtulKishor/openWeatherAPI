@@ -1,0 +1,5 @@
+.env
+settings.json
+Pipfile.lock
+
+__pycache__

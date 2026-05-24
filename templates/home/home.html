@@ -1,0 +1,32 @@
+{% extends 'shared/layout.html' %}
+
+{% block content %}
+
+<h1> Hello {{name}} </h1>
+<img alt="atul photo" src="/static/img/atul.jpg" />
+<p> {{content}} </p>
+
+<h3>Reports:</h3>
+{% if events %}
+<ul class="reports">
+    {% for e in events %}
+        <li> {{ e.location.city}}, {{e.location.state}}, {{e.location.country}} me '{{e.description}}' ho raha hai.</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No events as of now.</p>
+{% endif %}
+<ol>
+    <li>
+        Add events at:
+        <a href="http://localhost:8000/docs">API docs</a>
+    </li>
+    <li>
+        Example: Get [name, lat, long, etc...] of
+        <a href="http://localhost:8000/api/weather/patna?state=bihar&country=IN">
+            Patna -> Bihar -> India
+        </a>
+    </li>
+</ol>
+
+{% endblock %}
